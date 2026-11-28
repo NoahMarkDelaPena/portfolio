@@ -3,6 +3,9 @@
   "version": "2.0.0",
   "private": true,
   "packageManager": "pnpm@10.28.1",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
