@@ -1,33 +1,128 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-serif-display);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-rule: var(--rule);
+  --color-paper: var(--paper);
+  --color-raised: var(--raised);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+:root {
+  --paper: #ffffff;
+  --raised: #fafafa;
+  --ink: #0a0a0a;
+  --muted: #71717a;
+  --faint: #a1a1aa;
+  --rule: #e8e8ea;
+
+  --hl-1: #8a8a93;
+  --hl-2: #b4b4bc;
+  --hl-3: #dedee2;
+  --hl-fill: #ffffff;
+}
+
+:root:not([data-theme="light"]) {
+  @media (prefers-color-scheme: dark) {
+    --paper: #09090a;
+    --raised: #0e0e10;
+    --ink: #f4f4f5;
+    --muted: #8b8b94;
+    --faint: #5c5c66;
+    --rule: #1e1e22;
+
+    --hl-1: #6e6e78;
+    --hl-2: #4a4a53;
+    --hl-3: #2a2a30;
+    --hl-fill: #09090a;
   }
+}
+
+:root[data-theme="dark"] {
+  --paper: #09090a;
+  --raised: #0e0e10;
+  --ink: #f4f4f5;
+  --muted: #8b8b94;
+  --faint: #5c5c66;
+  --rule: #1e1e22;
+
+  --hl-1: #6e6e78;
+  --hl-2: #4a4a53;
+  --hl-3: #2a2a30;
+  --hl-fill: #09090a;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* --- hairline figures ------------------------------------------------ */
+.hl {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.hl .sil {
+  fill: var(--hl-fill);
+  stroke: var(--hl-2);
+  stroke-width: 0.9;
+}
+.hl .nf {
+  fill: none;
+  stroke: var(--hl-2);
+  stroke-width: 0.9;
+}
+.hl .hi {
+  stroke: var(--hl-1);
+}
+.hl .lo {
+  stroke: var(--hl-3);
+}
+.hl .dash {
+  fill: none;
+  stroke: var(--hl-3);
+  stroke-width: 0.9;
+  stroke-dasharray: 2 3.5;
+}
+.hl .dot {
+  fill: var(--hl-fill);
+  stroke: var(--hl-1);
+  stroke-width: 0.9;
+}
+
+/* one shared draw-in, respects reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .hl-draw .sil,
+  .hl-draw .nf,
+  .hl-draw .dash {
+    stroke-dashoffset: 0;
+    animation: hl-fade 900ms ease-out both;
   }
+}
+@keyframes hl-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.rule {
+  border-color: var(--rule);
 }

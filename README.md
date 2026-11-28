@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Portfolio — Noah Mark Dela Peña
 
-## Getting Started
+Personal site. Single page, hairline aesthetic: white paper, thin grey strokes,
+isometric line figures drawn in SVG instead of stock illustration.
 
-First, run the development server:
+## Stack
+
+| | |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| UI | React 19 |
+| Styles | Tailwind CSS 4 (CSS-first config, no `tailwind.config.ts`) |
+| Type | Geist Sans / Geist Mono / Instrument Serif |
+
+## Run it
+
+Uses **pnpm** (pinned via `packageManager` in `package.json` — `corepack enable`
+picks it up automatically).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm build
+pnpm lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/globals.css      design tokens (--ink, --rule, --hl-*) + hairline figure classes
+app/layout.tsx       fonts, metadata
+app/page.tsx         the whole page
+components/figures.tsx  2:1 isometric engine + the five figures
+content.ts           all copy, projects and design files
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+### Editing content
 
-## Learn More
+Everything the site says lives in `content.ts` — bio, projects, design files,
+capabilities. No CMS, no markdown pipeline. Change the array, the page follows.
 
-To learn more about Next.js, take a look at the following resources:
+### The figures
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`components/figures.tsx` holds a ~60-line isometric engine: a `project()`
+function (2:1 dimetric, `+x` right-down, `+y` left-down, `+z` up), a `Box`,
+a dashed `Riser` and a `Dot`. Figures are composed from model-space
+coordinates, so moving a plate is changing one number, not redrawing a path.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Stroke weight and colour come from CSS (`.hl .sil`, `.nf`, `.hi`, `.lo`,
+`.dash` in `globals.css`) and follow the theme, so the figures invert cleanly
+in dark mode.
 
-## Deploy on Vercel
+To add a figure: compose `Box`/`Riser`/`Dot` inside a `Frame`, then set the
+`box` viewBox to the projected bounds of your geometry.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Theme
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Light by default, dark via `prefers-color-scheme`. `data-theme="light"` or
+`"dark"` on `<html>` pins it if a toggle is ever added.
