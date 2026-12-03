@@ -91,6 +91,14 @@ export type Entry = {
 
 export const work: Entry[] = [
   {
+    name: "Tabi",
+    year: "2026",
+    summary:
+      "An offline-first budget app for Android and iOS — no server, no account. Everything lives in SQLite on the phone and a backup file carries it to the next one. Receipts are read on-device and the photo is thrown away.",
+    stack: ["Expo", "React Native", "TypeScript", "SQLite", "ML Kit"],
+    repo: "https://github.com/NoahMarkDelaPena/Tabi",
+  },
+  {
     name: "pgView",
     year: "2026",
     summary:
