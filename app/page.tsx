@@ -5,7 +5,9 @@ import {
   FigureDesk,
   FigureField,
   FigureLayers,
+  FigurePgView,
   FigureSignal,
+  FigureTabi,
 } from "@/components/figures";
 import {
   capabilities,
@@ -101,6 +103,17 @@ function Plate({ src, alt }: { src: string; alt: string }) {
   );
 }
 
+/** The same frame a screenshot gets, holding a drawn figure instead. */
+function MarkPlate({ mark }: { mark: NonNullable<Entry["mark"]> }) {
+  return (
+    <div className="flex aspect-[16/10] w-full items-center justify-center border border-[var(--rule)] bg-[var(--raised)] px-6">
+      <div className="w-full max-w-[360px]">
+        {mark === "tabi" ? <FigureTabi /> : <FigurePgView />}
+      </div>
+    </div>
+  );
+}
+
 function WorkRow({ entry, index }: { entry: Entry; index: number }) {
   // The title points at the live site when one is up, otherwise at the source.
   const primary = entry.href ?? entry.repo;
@@ -160,11 +173,15 @@ function WorkRow({ entry, index }: { entry: Entry; index: number }) {
             </div>
           ) : null}
 
-          {entry.image ? (
+          {entry.image || entry.mark ? (
             <div className="grid grid-rows-[1fr] transition-[grid-template-rows] duration-500 ease-out md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr] md:group-focus-within:grid-rows-[1fr]">
               <div className="overflow-hidden">
                 <div className="pt-5 md:max-w-[520px]">
-                  <Plate src={entry.image} alt={`${entry.name} screenshot`} />
+                  {entry.image ? (
+                    <Plate src={entry.image} alt={`${entry.name} screenshot`} />
+                  ) : entry.mark ? (
+                    <MarkPlate mark={entry.mark} />
+                  ) : null}
                 </div>
               </div>
             </div>

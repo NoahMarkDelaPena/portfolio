@@ -86,6 +86,8 @@ export type Entry = {
   /** Source repository, if public. */
   repo?: string;
   image?: string;
+  /** Drawn brand mark, for projects with no screenshot worth showing. */
+  mark?: "tabi" | "pgview";
   team?: string[];
 };
 
@@ -97,6 +99,7 @@ export const work: Entry[] = [
       "An offline-first budget app for Android and iOS — no server, no account. Everything lives in SQLite on the phone and a backup file carries it to the next one. Receipts are read on-device and the photo is thrown away.",
     stack: ["Expo", "React Native", "TypeScript", "SQLite", "ML Kit"],
     repo: "https://github.com/NoahMarkDelaPena/Tabi",
+    mark: "tabi",
   },
   {
     name: "pgView",
@@ -105,6 +108,7 @@ export const work: Entry[] = [
       "A fast, native Postgres client for Windows. Browse and edit tables with review-before-commit transactions, inspect definitions and run SQL. Single self-contained binary — fonts, icons and themes embedded.",
     stack: ["Rust", "GPUI", "PostgreSQL"],
     repo: "https://github.com/NoahMarkDelaPena/pgView",
+    mark: "pgview",
   },
   {
     name: "EduConnect",

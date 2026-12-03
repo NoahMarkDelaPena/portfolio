@@ -104,6 +104,11 @@ body {
   stroke: var(--hl-1);
   stroke-width: 0.9;
 }
+/* solid ink, for a brand mark drawn inside a figure */
+.hl .ink {
+  fill: currentColor;
+  stroke: none;
+}
 
 /* one shared draw-in, respects reduced motion */
 @media (prefers-reduced-motion: no-preference) {

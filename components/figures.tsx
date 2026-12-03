@@ -350,6 +350,133 @@ export function FigureBoards({ className }: { className?: string }) {
   );
 }
 
+/**
+ * Tabi: the data lives on one phone, and a backup file carries it to the next.
+ * No server in the picture, because there isn't one.
+ *
+ * The mark on the screen is Tabi's own, to the geometry in its BRAND.md —
+ * rules of width 17/11/6/2.5 with a gap of 7 over a height of 60, at 1:10.
+ */
+const TABI_RULES: Array<[x: number, w: number]> = [
+  [1.5, 1.7],
+  [3.9, 1.1],
+  [5.7, 0.6],
+  [7.0, 0.25],
+];
+
+export function FigureTabi({ className }: { className?: string }) {
+  const T = 0.6; // phone thickness
+  const markOn = (ox: number) =>
+    TABI_RULES.map(([rx, rw]) => path(rect(ox + rx, 2, T, rw, 6))).join("");
+  const rowsOn = (ox: number) =>
+    [10, 11.6, 13.2, 14.8]
+      .map((y, i) =>
+        line([
+          [ox + 1.5, y, T],
+          [ox + [7.3, 7.3, 5.5, 6.4][i], y, T],
+        ]),
+      )
+      .join("");
+
+  return (
+    <Frame className={className} box="-114 -36 324 198">
+      {/* the phone you use */}
+      <Box x={0} y={0} w={9} d={17} h={T} />
+      <path className="ink" d={markOn(0)} />
+      <path className="nf lo" d={rowsOn(0)} />
+
+      {/* the backup file, mid-air between them */}
+      <path
+        className="dash"
+        style={{ stroke: "var(--hl-2)" }}
+        d={
+          line([
+            [7, 6, T],
+            [13.4, 5.5, 11],
+          ]) +
+          line([
+            [18.6, 9.5, 11.4],
+            [25.5, 11, T],
+          ])
+        }
+      />
+      <Box x={13} y={4} z={11} w={6} d={7} h={0.4} />
+      <path
+        className="nf lo"
+        d={
+          line([
+            [14, 5.5, 11.4],
+            [18, 5.5, 11.4],
+          ]) +
+          line([
+            [14, 7, 11.4],
+            [18, 7, 11.4],
+          ]) +
+          line([
+            [14, 8.5, 11.4],
+            [16.5, 8.5, 11.4],
+          ])
+        }
+      />
+
+      {/* the next phone, filling in */}
+      <Box x={24} y={0} w={9} d={17} h={T} />
+      <path className="nf lo" d={markOn(24)} />
+      <path className="nf lo" d={rowsOn(24)} />
+    </Frame>
+  );
+}
+
+/**
+ * pgView: an edit stacks above the table and only lands when you commit it.
+ * The table below is the glyph from pgView's own app tile, laid flat.
+ */
+export function FigurePgView({ className }: { className?: string }) {
+  const T = 0.6;
+  return (
+    <Frame className={className} box="-96 -45 240 165">
+      <Box x={0} y={0} w={22} d={14} h={T} />
+      {/* header row, then the grid */}
+      <path className="nf hi" d={path(rect(0, 0, T, 22, 2.4))} />
+      <path
+        className="nf lo"
+        d={
+          [4.8, 7.2, 9.6, 12]
+            .map((y) =>
+              line([
+                [0, y, T],
+                [22, y, T],
+              ]),
+            )
+            .join("") +
+          [6, 11, 16]
+            .map((x) =>
+              line([
+                [x, 2.4, T],
+                [x, 14, T],
+              ]),
+            )
+            .join("")
+        }
+      />
+
+      {/* the staged change, held above the table until it is reviewed */}
+      <Riser x={6} y={4} from={T} to={9} />
+      <Riser x={16} y={9} from={T} to={9} />
+      <Box x={6} y={4} z={9} w={10} d={5} h={0.5} />
+      <path
+        className="nf hi"
+        d={line([
+          [6, 6.5, 9.5],
+          [16, 6.5, 9.5],
+        ])}
+      />
+      <Dot at={[8.5, 5.2, 9.5]} />
+      <Dot at={[13.5, 7.8, 9.5]} />
+    </Frame>
+  );
+}
+
 /** A node sending signal outward — the contact section. */
 export function FigureSignal({ className }: { className?: string }) {
   const [cx, cy] = project([12, 12, 0]);
