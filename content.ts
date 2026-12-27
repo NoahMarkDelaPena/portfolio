@@ -12,9 +12,9 @@ export const site = {
   intro:
     "Full-stack engineer building production fintech in the Philippines — lending platforms, earned wage access and the tooling that keeps them running.",
   about: [
-    "I am the main frontend developer of LendiQ, N90's loan origination and servicing platform, and a regular contributor to its NestJS and PostgreSQL backend. The work covers the whole lending lifecycle: deal pipeline, credit review, AI-assisted document extraction, loan documentation and e-signing, payment schedules and collections.",
-    "I built Sari, a second lending product, as its sole developer — web app and API on Google Cloud, prototype to production. I led our frontend move to TanStack Start and React 19, and helped bring loan servicing in-house off a third-party vendor.",
-    "Most of the job is talking to credit, legal and operations before writing anything. The rest is plumbing: DocuSign, Slack, Google Workspace, Gemini, 8x8, payment providers. Outside work I write Rust — pgView is a Postgres client I built because I wanted a faster one.",
+    "I build internal lending software at N90. I lead the frontend and contribute regularly to the NestJS and PostgreSQL backend, and I have taken a second product there from prototype to production on my own, web app and API. The systems are private, so there is little I can link to.",
+    "I led our move to TanStack Start and React 19. Most of the job is not typing: it is sitting with the people who will use a thing until the rules are clear, because software that moves money has to be right the first time.",
+    "Outside work I write Rust. pgView is a Postgres client I built because I wanted a faster one, and Tabi is a budget app that keeps everything on a single phone.",
   ],
   socials: [
     { label: "GitHub", href: "https://github.com/NoahMarkDelaPena" },
@@ -40,10 +40,9 @@ export const experience: Role[] = [
     mode: "Full-time · Hybrid",
     period: "Sep 2024 — present",
     bullets: [
-      "Main frontend developer of LendiQ, the loan origination and servicing platform, and a regular contributor to its NestJS / PostgreSQL backend.",
-      "Shipped across the full lending lifecycle — deal pipeline, credit review, AI-assisted document extraction, loan documentation and e-signing, payment schedules, collections.",
-      "Built Sari, a second lending product, as sole developer: web app and API on Google Cloud, prototype to production.",
-      "Led the frontend move to TanStack Start and React 19; contributed to the in-house loan servicing system that replaced a third-party vendor.",
+      "Lead the frontend of the company's internal lending systems, and contribute regularly to their NestJS / PostgreSQL backend.",
+      "Took a second internal product from prototype to production as its sole developer — web app and API on Google Cloud.",
+      "Led the frontend move to TanStack Start and React 19.",
       "Co-wrote the IT disaster recovery plan, backup runbooks, PR review rules and cross-team change policies.",
     ],
   },
@@ -226,7 +225,7 @@ export const capabilities = [
   },
   {
     title: "Integrations, infra and AI",
-    body: "DocuSign, Slack, Google Workspace, 8x8 and payment providers on Cloud Run and Cloud SQL; Gemini and Claude APIs doing document extraction inside the product.",
+    body: "Wiring in third-party services — documents, messaging, telephony, payments — on Cloud Run and Cloud SQL, with Claude and Gemini APIs where a model reads something better than a parser would.",
   },
 ];
 
